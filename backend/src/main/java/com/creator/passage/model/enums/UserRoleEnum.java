@@ -1,0 +1,28 @@
+package com.creator.passage.model.enums;
+
+import lombok.Getter;
+
+@Getter
+public enum UserRoleEnum {
+
+    USER("user", "普通用户"),
+    VIP("vip", "VIP 会员"),
+    ADMIN("admin", "管理员");
+
+    private final String value;
+    private final String text;
+
+    UserRoleEnum(String value, String text) {
+        this.value = value;
+        this.text = text;
+    }
+
+    public static UserRoleEnum fromValue(String value) {
+        for (UserRoleEnum role : values()) {
+            if (role.value.equals(value)) {
+                return role;
+            }
+        }
+        return USER;
+    }
+}
